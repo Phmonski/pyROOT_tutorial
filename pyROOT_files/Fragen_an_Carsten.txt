@@ -1,0 +1,10 @@
+rf105: Function binding is not implemented or exported into JSON
+
+Function binding implemented in <=6.34 allows to bind a pure python callable to a 
+RooAbsPdf and RooAbsReal.
+
+rf201/202 what is the difference of the fits? They all look the same and only use fitTo: Normal fits only the shape while ML Extended actualiy uses normalization as fir parameter -> uncertainty on normalization
+
+rf303: what is the purpose of conditional data and the conditional model and the rest of the shit
+
+rf305-307 what is a per event-error

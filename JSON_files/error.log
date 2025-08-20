@@ -1,0 +1,240 @@
+[#1] INFO:ObjectHandling -- RooWorkspace::import(ws) importing RooRealVar::alpha
+[#1] INFO:ObjectHandling -- RooWorkspace::import(ws) importing RooRealVar::mean2
+[#1] INFO:ObjectHandling -- RooWorkspace::import(ws) importing RooRealVar::sigma
+[#1] INFO:ObjectHandling -- RooWorkspace::import(ws) importing RooRealVar::x
+ *** Break *** segmentation violation
+
+
+
+===========================================================
+There was a crash.
+This is the entire stack trace of all threads:
+===========================================================
+#0  0x00007f2b760d8efa in wait4 () from /lib64/libc.so.6
+#1  0x00007f2b7604b7e3 in do_system () from /lib64/libc.so.6
+#2  0x00007f2b68281c0a in TUnixSystem::StackTrace() () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libCore.so.6.34
+#3  0x00007f2b683d8630 in (anonymous namespace)::TExceptionHandlerImp::HandleException(int) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#4  0x00007f2b682813e1 in TUnixSystem::DispatchSignals(ESignals) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libCore.so.6.34
+#5  <signal handler called>
+#6  0x00007f2b685cd59d in __cxxabiv1::__dynamic_cast (src_ptr=0x5615d2f43c20, src_type=0x7f2b48049780 <typeinfo for RooAbsArg>, dst_type=0x7f2b4806e440 <typeinfo for RooRealVar>, src2dst=0) at ../../../../libstdc++-v3/libsupc++/dyncast.cc:58
+#7  0x00007f2b47bfdcfe in RooAbsCollection::insert(RooAbsArg*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#8  0x00007f2b47bfe0e8 in RooAbsCollection::add(RooAbsArg const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#9  0x00007f2b47d7103e in RooFormula::usedVariables() const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#10 0x00007f2b47d71d6a in RooFormula::changeDependents(RooAbsCollection const&, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#11 0x00007f2b47d8bfbd in RooGenericPdf::redirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#12 0x00007f2b47bcf956 in RooAbsArg::callRedirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#13 0x00007f2b47bd9094 in RooAbsArg::redirectServers(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#14 0x00007f2b47d418bc in RooHelpers::Detail::snapshotImpl(RooAbsCollection const&, RooAbsCollection&, bool, RooArgSet const*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#15 0x00007f2b47efedfc in RooWorkspace::import(RooAbsArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#16 0x00007f2b46d888d4 in (anonymous namespace)::RooFormulaArgFactory<RooGenericPdf>::importArg(RooJSONFactoryWSTool*, RooFit::Detail::JSONNode const&) const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#17 0x00007f2b46d6bce9 in RooJSONFactoryWSTool::importFunction(RooFit::Detail::JSONNode const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#18 0x00007f2b46d6b70a in RooJSONFactoryWSTool::importDependants(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#19 0x00007f2b46d72a14 in RooJSONFactoryWSTool::importAllNodes(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#20 0x00007f2b46d74998 in RooJSONFactoryWSTool::importJSON(std::istream&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#21 0x00007f2b46d74ea8 in RooJSONFactoryWSTool::importJSON(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#22 0x00007f2b4442701b in ?? ()
+#23 0x00007fff9cddbf97 in ?? ()
+#24 0x00007fff9cddc250 in ?? ()
+#25 0x0000000000000001 in ?? ()
+#26 0x00007f2b683d8e4d in WrapperCall(long, unsigned long, void*, void*, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#27 0x00007f2b683d9c7f in Cppyy::CallB(long, void*, unsigned long, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#28 0x00007f2b48e68aeb in CPyCppyy::(anonymous namespace)::BoolExecutor::Execute(long, void*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#29 0x00007f2b48e4b82a in CPyCppyy::CPPMethod::ExecuteFast(void*, long, CPyCppyy::CallContext*) [clone .isra.0] () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#30 0x00007f2b48e4bb96 in CPyCppyy::CPPMethod::Execute(void*, long, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#31 0x00007f2b48e4bcd6 in CPyCppyy::CPPMethod::Call(CPyCppyy::CPPInstance*&, _object* const*, unsigned long, _object*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#32 0x00007f2b48e54038 in CPyCppyy::(anonymous namespace)::mp_vectorcall(CPyCppyy::CPPOverload*, _object* const*, unsigned long, _object*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#33 0x00005615cadc30fe in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=0x7f2b48149ec0, tstate=0x5615cb1725b0 <_PyRuntime+283024>) at /usr/local/src/conda/python-3.13.5/Include/internal/pycore_call.h:168
+#34 PyObject_Vectorcall (callable=0x7f2b48149ec0, args=<optimized out>, nargsf=<optimized out>, kwnames=<optimized out>) at /usr/local/src/conda/python-3.13.5/Objects/call.c:327
+#35 0x00005615cacafe73 in _PyEval_EvalFrameDefault (tstate=0x5615cb1725b0 <_PyRuntime+283024>, frame=<optimized out>, throwflag=<optimized out>) at /usr/local/src/conda/python-3.13.5/Python/generated_cases.c.h:813
+#36 0x00005615cae86171 in PyEval_EvalCode (co=0x5615cbdf6fe0, globals=<optimized out>, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/ceval.c:604
+#37 0x00005615caec4010 in run_eval_code_obj (tstate=0x5615cb1725b0 <_PyRuntime+283024>, co=0x5615cbdf6fe0, globals=0x7f2b688343c0, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1381
+#38 0x00005615caec19cc in run_mod (mod=<optimized out>, filename=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, flags=<optimized out>, arena=<optimized out>, interactive_src=0x0, generate_new_source=0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1466
+#39 0x00005615caebe876 in pyrun_file (fp=0x5615cbdcba40, filename=0x7f2b68855d10, start=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1295
+#40 0x00005615caebe4a8 in _PyRun_SimpleFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:517
+#41 0x00005615caebe2bc in _PyRun_AnyFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:77
+#42 0x00005615caebc6ae in pymain_run_file_obj (skip_source_first_line=0, filename=0x7f2b68855d10, program_name=0x7f2b689c6670) at /usr/local/src/conda/python-3.13.5/Modules/main.c:410
+#43 pymain_run_file (config=0x5615cb144ca8 <_PyRuntime+96392>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:429
+#44 pymain_run_python (exitcode=0x7fff9cddc7dc) at /usr/local/src/conda/python-3.13.5/Modules/main.c:696
+#45 Py_RunMain () at /usr/local/src/conda/python-3.13.5/Modules/main.c:775
+#46 0x00005615cae71d97 in Py_BytesMain (argc=<optimized out>, argv=<optimized out>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:829
+#47 0x00007f2b760295d0 in __libc_start_call_main () from /lib64/libc.so.6
+#48 0x00007f2b76029680 in __libc_start_main_impl () from /lib64/libc.so.6
+#49 0x00005615cae7118e in _start ()
+===========================================================
+
+
+The lines below might hint at the cause of the crash. If you see question
+marks as part of the stack trace, try to recompile with debugging information
+enabled and export CLING_DEBUG=1 environment variable before running.
+You may get help by asking at the ROOT forum https://root.cern/forum
+preferably using the command (.forum bug) in the ROOT prompt.
+Only if you are really convinced it is a bug in ROOT then please submit a
+report at https://root.cern/bugs or (preferably) using the command (.gh bug) in
+the ROOT prompt. Please post the ENTIRE stack trace
+from above as an attachment in addition to anything else
+that might help us fixing this issue.
+===========================================================
+#6  0x00007f2b685cd59d in __cxxabiv1::__dynamic_cast (src_ptr=0x5615d2f43c20, src_type=0x7f2b48049780 <typeinfo for RooAbsArg>, dst_type=0x7f2b4806e440 <typeinfo for RooRealVar>, src2dst=0) at ../../../../libstdc++-v3/libsupc++/dyncast.cc:58
+#7  0x00007f2b47bfdcfe in RooAbsCollection::insert(RooAbsArg*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#8  0x00007f2b47bfe0e8 in RooAbsCollection::add(RooAbsArg const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#9  0x00007f2b47d7103e in RooFormula::usedVariables() const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#10 0x00007f2b47d71d6a in RooFormula::changeDependents(RooAbsCollection const&, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#11 0x00007f2b47d8bfbd in RooGenericPdf::redirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#12 0x00007f2b47bcf956 in RooAbsArg::callRedirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#13 0x00007f2b47bd9094 in RooAbsArg::redirectServers(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#14 0x00007f2b47d418bc in RooHelpers::Detail::snapshotImpl(RooAbsCollection const&, RooAbsCollection&, bool, RooArgSet const*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#15 0x00007f2b47efedfc in RooWorkspace::import(RooAbsArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#16 0x00007f2b46d888d4 in (anonymous namespace)::RooFormulaArgFactory<RooGenericPdf>::importArg(RooJSONFactoryWSTool*, RooFit::Detail::JSONNode const&) const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#17 0x00007f2b46d6bce9 in RooJSONFactoryWSTool::importFunction(RooFit::Detail::JSONNode const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#18 0x00007f2b46d6b70a in RooJSONFactoryWSTool::importDependants(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#19 0x00007f2b46d72a14 in RooJSONFactoryWSTool::importAllNodes(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#20 0x00007f2b46d74998 in RooJSONFactoryWSTool::importJSON(std::istream&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#21 0x00007f2b46d74ea8 in RooJSONFactoryWSTool::importJSON(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#22 0x00007f2b4442701b in ?? ()
+#23 0x00007fff9cddbf97 in ?? ()
+#24 0x00007fff9cddc250 in ?? ()
+#25 0x0000000000000001 in ?? ()
+#26 0x00007f2b683d8e4d in WrapperCall(long, unsigned long, void*, void*, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#27 0x00007f2b683d9c7f in Cppyy::CallB(long, void*, unsigned long, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#28 0x00007f2b48e68aeb in CPyCppyy::(anonymous namespace)::BoolExecutor::Execute(long, void*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#29 0x00007f2b48e4b82a in CPyCppyy::CPPMethod::ExecuteFast(void*, long, CPyCppyy::CallContext*) [clone .isra.0] () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#30 0x00007f2b48e4bb96 in CPyCppyy::CPPMethod::Execute(void*, long, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#31 0x00007f2b48e4bcd6 in CPyCppyy::CPPMethod::Call(CPyCppyy::CPPInstance*&, _object* const*, unsigned long, _object*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#32 0x00007f2b48e54038 in CPyCppyy::(anonymous namespace)::mp_vectorcall(CPyCppyy::CPPOverload*, _object* const*, unsigned long, _object*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#33 0x00005615cadc30fe in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=0x7f2b48149ec0, tstate=0x5615cb1725b0 <_PyRuntime+283024>) at /usr/local/src/conda/python-3.13.5/Include/internal/pycore_call.h:168
+#34 PyObject_Vectorcall (callable=0x7f2b48149ec0, args=<optimized out>, nargsf=<optimized out>, kwnames=<optimized out>) at /usr/local/src/conda/python-3.13.5/Objects/call.c:327
+#35 0x00005615cacafe73 in _PyEval_EvalFrameDefault (tstate=0x5615cb1725b0 <_PyRuntime+283024>, frame=<optimized out>, throwflag=<optimized out>) at /usr/local/src/conda/python-3.13.5/Python/generated_cases.c.h:813
+#36 0x00005615cae86171 in PyEval_EvalCode (co=0x5615cbdf6fe0, globals=<optimized out>, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/ceval.c:604
+#37 0x00005615caec4010 in run_eval_code_obj (tstate=0x5615cb1725b0 <_PyRuntime+283024>, co=0x5615cbdf6fe0, globals=0x7f2b688343c0, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1381
+#38 0x00005615caec19cc in run_mod (mod=<optimized out>, filename=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, flags=<optimized out>, arena=<optimized out>, interactive_src=0x0, generate_new_source=0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1466
+#39 0x00005615caebe876 in pyrun_file (fp=0x5615cbdcba40, filename=0x7f2b68855d10, start=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1295
+#40 0x00005615caebe4a8 in _PyRun_SimpleFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:517
+#41 0x00005615caebe2bc in _PyRun_AnyFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:77
+#42 0x00005615caebc6ae in pymain_run_file_obj (skip_source_first_line=0, filename=0x7f2b68855d10, program_name=0x7f2b689c6670) at /usr/local/src/conda/python-3.13.5/Modules/main.c:410
+#43 pymain_run_file (config=0x5615cb144ca8 <_PyRuntime+96392>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:429
+#44 pymain_run_python (exitcode=0x7fff9cddc7dc) at /usr/local/src/conda/python-3.13.5/Modules/main.c:696
+#45 Py_RunMain () at /usr/local/src/conda/python-3.13.5/Modules/main.c:775
+#46 0x00005615cae71d97 in Py_BytesMain (argc=<optimized out>, argv=<optimized out>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:829
+#47 0x00007f2b760295d0 in __libc_start_call_main () from /lib64/libc.so.6
+#48 0x00007f2b76029680 in __libc_start_main_impl () from /lib64/libc.so.6
+#49 0x00005615cae7118e in _start ()
+===========================================================
+
+
+ *** Break *** segmentation violation
+
+
+
+===========================================================
+There was a crash.
+This is the entire stack trace of all threads:
+===========================================================
+#0  0x00007f2b760d8efa in wait4 () from /lib64/libc.so.6
+#1  0x00007f2b7604b7e3 in do_system () from /lib64/libc.so.6
+#2  0x00007f2b68281c0a in TUnixSystem::StackTrace() () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libCore.so.6.34
+#3  0x00007f2b683d84a5 in (anonymous namespace)::TExceptionHandlerImp::HandleException(int) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#4  0x00007f2b682813e1 in TUnixSystem::DispatchSignals(ESignals) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libCore.so.6.34
+#5  <signal handler called>
+#6  0x00007f2b685cd59d in __cxxabiv1::__dynamic_cast (src_ptr=0x5615d2f43c20, src_type=0x7f2b48049780 <typeinfo for RooAbsArg>, dst_type=0x7f2b4806e440 <typeinfo for RooRealVar>, src2dst=0) at ../../../../libstdc++-v3/libsupc++/dyncast.cc:58
+#7  0x00007f2b47bfdcfe in RooAbsCollection::insert(RooAbsArg*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#8  0x00007f2b47bfe0e8 in RooAbsCollection::add(RooAbsArg const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#9  0x00007f2b47d7103e in RooFormula::usedVariables() const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#10 0x00007f2b47d71d6a in RooFormula::changeDependents(RooAbsCollection const&, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#11 0x00007f2b47d8bfbd in RooGenericPdf::redirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#12 0x00007f2b47bcf956 in RooAbsArg::callRedirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#13 0x00007f2b47bd9094 in RooAbsArg::redirectServers(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#14 0x00007f2b47d418bc in RooHelpers::Detail::snapshotImpl(RooAbsCollection const&, RooAbsCollection&, bool, RooArgSet const*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#15 0x00007f2b47efedfc in RooWorkspace::import(RooAbsArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#16 0x00007f2b46d888d4 in (anonymous namespace)::RooFormulaArgFactory<RooGenericPdf>::importArg(RooJSONFactoryWSTool*, RooFit::Detail::JSONNode const&) const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#17 0x00007f2b46d6bce9 in RooJSONFactoryWSTool::importFunction(RooFit::Detail::JSONNode const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#18 0x00007f2b46d6b70a in RooJSONFactoryWSTool::importDependants(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#19 0x00007f2b46d72a14 in RooJSONFactoryWSTool::importAllNodes(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#20 0x00007f2b46d74998 in RooJSONFactoryWSTool::importJSON(std::istream&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#21 0x00007f2b46d74ea8 in RooJSONFactoryWSTool::importJSON(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#22 0x00007f2b4442701b in ?? ()
+#23 0x00007fff9cddbf97 in ?? ()
+#24 0x00007fff9cddc250 in ?? ()
+#25 0x0000000000000001 in ?? ()
+#26 0x00007f2b683d8e4d in WrapperCall(long, unsigned long, void*, void*, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#27 0x00007f2b683d9c7f in Cppyy::CallB(long, void*, unsigned long, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#28 0x00007f2b48e68aeb in CPyCppyy::(anonymous namespace)::BoolExecutor::Execute(long, void*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#29 0x00007f2b48e4b82a in CPyCppyy::CPPMethod::ExecuteFast(void*, long, CPyCppyy::CallContext*) [clone .isra.0] () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#30 0x00007f2b48e4bb96 in CPyCppyy::CPPMethod::Execute(void*, long, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#31 0x00007f2b48e4bcd6 in CPyCppyy::CPPMethod::Call(CPyCppyy::CPPInstance*&, _object* const*, unsigned long, _object*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#32 0x00007f2b48e54038 in CPyCppyy::(anonymous namespace)::mp_vectorcall(CPyCppyy::CPPOverload*, _object* const*, unsigned long, _object*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#33 0x00005615cadc30fe in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=0x7f2b48149ec0, tstate=0x5615cb1725b0 <_PyRuntime+283024>) at /usr/local/src/conda/python-3.13.5/Include/internal/pycore_call.h:168
+#34 PyObject_Vectorcall (callable=0x7f2b48149ec0, args=<optimized out>, nargsf=<optimized out>, kwnames=<optimized out>) at /usr/local/src/conda/python-3.13.5/Objects/call.c:327
+#35 0x00005615cacafe73 in _PyEval_EvalFrameDefault (tstate=0x5615cb1725b0 <_PyRuntime+283024>, frame=<optimized out>, throwflag=<optimized out>) at /usr/local/src/conda/python-3.13.5/Python/generated_cases.c.h:813
+#36 0x00005615cae86171 in PyEval_EvalCode (co=0x5615cbdf6fe0, globals=<optimized out>, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/ceval.c:604
+#37 0x00005615caec4010 in run_eval_code_obj (tstate=0x5615cb1725b0 <_PyRuntime+283024>, co=0x5615cbdf6fe0, globals=0x7f2b688343c0, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1381
+#38 0x00005615caec19cc in run_mod (mod=<optimized out>, filename=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, flags=<optimized out>, arena=<optimized out>, interactive_src=0x0, generate_new_source=0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1466
+#39 0x00005615caebe876 in pyrun_file (fp=0x5615cbdcba40, filename=0x7f2b68855d10, start=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1295
+#40 0x00005615caebe4a8 in _PyRun_SimpleFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:517
+#41 0x00005615caebe2bc in _PyRun_AnyFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:77
+#42 0x00005615caebc6ae in pymain_run_file_obj (skip_source_first_line=0, filename=0x7f2b68855d10, program_name=0x7f2b689c6670) at /usr/local/src/conda/python-3.13.5/Modules/main.c:410
+#43 pymain_run_file (config=0x5615cb144ca8 <_PyRuntime+96392>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:429
+#44 pymain_run_python (exitcode=0x7fff9cddc7dc) at /usr/local/src/conda/python-3.13.5/Modules/main.c:696
+#45 Py_RunMain () at /usr/local/src/conda/python-3.13.5/Modules/main.c:775
+#46 0x00005615cae71d97 in Py_BytesMain (argc=<optimized out>, argv=<optimized out>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:829
+#47 0x00007f2b760295d0 in __libc_start_call_main () from /lib64/libc.so.6
+#48 0x00007f2b76029680 in __libc_start_main_impl () from /lib64/libc.so.6
+#49 0x00005615cae7118e in _start ()
+===========================================================
+
+
+The lines below might hint at the cause of the crash. If you see question
+marks as part of the stack trace, try to recompile with debugging information
+enabled and export CLING_DEBUG=1 environment variable before running.
+You may get help by asking at the ROOT forum https://root.cern/forum
+preferably using the command (.forum bug) in the ROOT prompt.
+Only if you are really convinced it is a bug in ROOT then please submit a
+report at https://root.cern/bugs or (preferably) using the command (.gh bug) in
+the ROOT prompt. Please post the ENTIRE stack trace
+from above as an attachment in addition to anything else
+that might help us fixing this issue.
+===========================================================
+#6  0x00007f2b685cd59d in __cxxabiv1::__dynamic_cast (src_ptr=0x5615d2f43c20, src_type=0x7f2b48049780 <typeinfo for RooAbsArg>, dst_type=0x7f2b4806e440 <typeinfo for RooRealVar>, src2dst=0) at ../../../../libstdc++-v3/libsupc++/dyncast.cc:58
+#7  0x00007f2b47bfdcfe in RooAbsCollection::insert(RooAbsArg*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#8  0x00007f2b47bfe0e8 in RooAbsCollection::add(RooAbsArg const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#9  0x00007f2b47d7103e in RooFormula::usedVariables() const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#10 0x00007f2b47d71d6a in RooFormula::changeDependents(RooAbsCollection const&, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#11 0x00007f2b47d8bfbd in RooGenericPdf::redirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#12 0x00007f2b47bcf956 in RooAbsArg::callRedirectServersHook(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#13 0x00007f2b47bd9094 in RooAbsArg::redirectServers(RooAbsCollection const&, bool, bool, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#14 0x00007f2b47d418bc in RooHelpers::Detail::snapshotImpl(RooAbsCollection const&, RooAbsCollection&, bool, RooArgSet const*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#15 0x00007f2b47efedfc in RooWorkspace::import(RooAbsArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&, RooCmdArg const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitCore.so.6.34.04
+#16 0x00007f2b46d888d4 in (anonymous namespace)::RooFormulaArgFactory<RooGenericPdf>::importArg(RooJSONFactoryWSTool*, RooFit::Detail::JSONNode const&) const () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#17 0x00007f2b46d6bce9 in RooJSONFactoryWSTool::importFunction(RooFit::Detail::JSONNode const&, bool) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#18 0x00007f2b46d6b70a in RooJSONFactoryWSTool::importDependants(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#19 0x00007f2b46d72a14 in RooJSONFactoryWSTool::importAllNodes(RooFit::Detail::JSONNode const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#20 0x00007f2b46d74998 in RooJSONFactoryWSTool::importJSON(std::istream&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#21 0x00007f2b46d74ea8 in RooJSONFactoryWSTool::importJSON(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/libRooFitHS3.so.6.34.04
+#22 0x00007f2b4442701b in ?? ()
+#23 0x00007fff9cddbf97 in ?? ()
+#24 0x00007fff9cddc250 in ?? ()
+#25 0x0000000000000001 in ?? ()
+#26 0x00007f2b683d8e4d in WrapperCall(long, unsigned long, void*, void*, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#27 0x00007f2b683d9c7f in Cppyy::CallB(long, void*, unsigned long, void*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/lib-dynload/../../libcppyy_backend.so
+#28 0x00007f2b48e68aeb in CPyCppyy::(anonymous namespace)::BoolExecutor::Execute(long, void*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#29 0x00007f2b48e4b82a in CPyCppyy::CPPMethod::ExecuteFast(void*, long, CPyCppyy::CallContext*) [clone .isra.0] () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#30 0x00007f2b48e4bb96 in CPyCppyy::CPPMethod::Execute(void*, long, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#31 0x00007f2b48e4bcd6 in CPyCppyy::CPPMethod::Call(CPyCppyy::CPPInstance*&, _object* const*, unsigned long, _object*, CPyCppyy::CallContext*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#32 0x00007f2b48e54038 in CPyCppyy::(anonymous namespace)::mp_vectorcall(CPyCppyy::CPPOverload*, _object* const*, unsigned long, _object*) () from /nfs/homes/scello/software/micromamba/envs/root_base/lib/python3.13/site-packages/libcppyy.so
+#33 0x00005615cadc30fe in _PyObject_VectorcallTstate (kwnames=<optimized out>, nargsf=<optimized out>, args=<optimized out>, callable=0x7f2b48149ec0, tstate=0x5615cb1725b0 <_PyRuntime+283024>) at /usr/local/src/conda/python-3.13.5/Include/internal/pycore_call.h:168
+#34 PyObject_Vectorcall (callable=0x7f2b48149ec0, args=<optimized out>, nargsf=<optimized out>, kwnames=<optimized out>) at /usr/local/src/conda/python-3.13.5/Objects/call.c:327
+#35 0x00005615cacafe73 in _PyEval_EvalFrameDefault (tstate=0x5615cb1725b0 <_PyRuntime+283024>, frame=<optimized out>, throwflag=<optimized out>) at /usr/local/src/conda/python-3.13.5/Python/generated_cases.c.h:813
+#36 0x00005615cae86171 in PyEval_EvalCode (co=0x5615cbdf6fe0, globals=<optimized out>, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/ceval.c:604
+#37 0x00005615caec4010 in run_eval_code_obj (tstate=0x5615cb1725b0 <_PyRuntime+283024>, co=0x5615cbdf6fe0, globals=0x7f2b688343c0, locals=0x7f2b688343c0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1381
+#38 0x00005615caec19cc in run_mod (mod=<optimized out>, filename=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, flags=<optimized out>, arena=<optimized out>, interactive_src=0x0, generate_new_source=0) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1466
+#39 0x00005615caebe876 in pyrun_file (fp=0x5615cbdcba40, filename=0x7f2b68855d10, start=<optimized out>, globals=0x7f2b688343c0, locals=0x7f2b688343c0, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:1295
+#40 0x00005615caebe4a8 in _PyRun_SimpleFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:517
+#41 0x00005615caebe2bc in _PyRun_AnyFileObject (fp=0x5615cbdcba40, filename=0x7f2b68855d10, closeit=1, flags=0x7fff9cddc7e8) at /usr/local/src/conda/python-3.13.5/Python/pythonrun.c:77
+#42 0x00005615caebc6ae in pymain_run_file_obj (skip_source_first_line=0, filename=0x7f2b68855d10, program_name=0x7f2b689c6670) at /usr/local/src/conda/python-3.13.5/Modules/main.c:410
+#43 pymain_run_file (config=0x5615cb144ca8 <_PyRuntime+96392>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:429
+#44 pymain_run_python (exitcode=0x7fff9cddc7dc) at /usr/local/src/conda/python-3.13.5/Modules/main.c:696
+#45 Py_RunMain () at /usr/local/src/conda/python-3.13.5/Modules/main.c:775
+#46 0x00005615cae71d97 in Py_BytesMain (argc=<optimized out>, argv=<optimized out>) at /usr/local/src/conda/python-3.13.5/Modules/main.c:829
+#47 0x00007f2b760295d0 in __libc_start_call_main () from /lib64/libc.so.6
+#48 0x00007f2b76029680 in __libc_start_main_impl () from /lib64/libc.so.6
+#49 0x00005615cae7118e in _start ()
+===========================================================

@@ -1,0 +1,1 @@
+Gibt es vorteile von RooClassFactory? Was soll damit passieren. Behalten/deprecaten?

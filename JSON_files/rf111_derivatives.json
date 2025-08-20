@@ -1,0 +1,1 @@
+{"domains":null,"functions":[{"name":"gauss_DERIV_sigma"},{"name":"gauss_DERIV_x"}],"metadata":{"hs3_version":"0.2","packages":[{"name":"ROOT","version":"6.36.000"}]},"parameter_points":[{"name":"default_values","parameters":null}]}
